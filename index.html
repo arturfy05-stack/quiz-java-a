@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OOP Using Java – Quiz</title>
+<style>
+:root{box-sizing:border-box;--bg:#f4f6fb;--card:#fff;--tx:#1d2433;--mu:#667;--pr:#4f46e5;--ok:#16a34a;--no:#dc2626;--bd:#d9deea;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1420;--card:#192032;--tx:#e8ecf5;--mu:#9aa3b8;--pr:#818cf8;--bd:#2c3650}}
+:root[data-theme=dark]{--bg:#0f1420;--card:#192032;--tx:#e8ecf5;--mu:#9aa3b8;--pr:#818cf8;--bd:#2c3650}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+.w{max-width:820px;margin:auto;padding:16px}h1{font-size:1.5rem;margin:.2em 0}.mu{color:var(--mu);font-size:.9rem}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px}
+button.p{background:var(--pr);color:#fff;border-color:var(--pr)}button:disabled{opacity:.4;cursor:default}
+.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}.o.s{border-color:var(--pr);box-shadow:0 0 0 2px var(--pr) inset}
+.o.ok{border-color:var(--ok);background:rgba(22,163,74,.15)}.o.no{border-color:var(--no);background:rgba(220,38,38,.15)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr);transition:.2s}
+pre{background:rgba(127,127,127,.15);padding:10px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+input[type=text],input[type=number]{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%}
+.nav{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.nav b{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;border:1px solid var(--bd);font-size:.8rem;cursor:pointer;font-weight:500}.nav b.a{background:var(--pr);color:#fff}.nav b.u{outline:2px solid var(--pr)}
+.big{font-size:2.4rem;font-weight:700}.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;text-align:center}.st div{padding:8px;border:1px solid var(--bd);border-radius:10px}
+.warn{background:rgba(234,179,8,.18);border:1px solid #eab308;border-radius:10px;padding:8px 12px;font-size:.85rem}
+</style></head><body><div class="w"><div class="r"><h1>☕ Object Oriented Programming using Java</h1><button id="th">🌓 Theme</button></div><div id="app"></div></div>
+<script>
+// Data: [question, [options], answerIndex (-1 = unavailable)]. Source: Peri Institute question bank, Part A (1 mark). Answers are NOT in the PDF; they are Claude-suggested.
+const U=[
+{n:"Unit I",t:"Java Basics",q:[
+["Which of the following is the correct file extension for Java source files?",[".jav",".java",".class",".exe"],1],
+["Which of these is a primitive data type in Java?",["String","int","Scanner","ArrayList"],1],
+["What is the purpose of the main method in a Java program?",["Store data","Start program execution","Create objects","Compile the program"],1],
+["Which of these statements correctly creates a Scanner object for user input?",["Scanner input = new Scanner(System.out);","Scanner input = new Scanner(System.in);","Scanner input = new Scanner(System);","Scanner input = new Scanner(System.inout);"],1],
+["You need to write a loop that prints numbers from 1 to 10. Which structure is suitable?",["if-else","while or for loop","switch","break"],1],
+["Which Java feature allows running the same program on multiple platforms?",["Inheritance","Platform independence","Polymorphism","Encapsulation"],1],
+["What is the purpose of an IDE in Java development?",["Only compile programs","Provide a complete environment for coding, compiling, and debugging","Store Java files","Run the JVM"],1],
+["How would you declare a variable to store the age of a person in Java?",["int age;","float age;","String age;","boolean age;"],0],
+["Which component of Java allows it to run on multiple platforms?",["JDK","JVM","IDE","JRE"],1],
+["Which statement correctly declares an integer variable num?",["int num;","integer num;","num int;","int num();"],0],
+["Which line correctly creates a new object of class Car?",["Car c = Car();","Car c = new Car();","Car c = Car.new();","new Car = c();"],1],
+["What is the output of the following code?\nint x = 5;\nSystem.out.println(++x);",["4","5","6","7"],2],
+["If a variable num is declared inside a method, what is its scope?",["Entire class","Entire package","Only inside the method","Global"],2],
+["A program uses multiple nested loops. Which control statement could be used to exit only the inner loop?",["break","continue","return","exit"],0],
+["Which Scanner method reads a whole line of input from the user?","nextInt() nextLine() nextChar() readLine()".split(" ").map(s=>s),1]]},
+{n:"Unit II",t:"Classes, Strings & Inheritance",q:[
+["Which of the following is used to create an object in Java?",["method","constructor","class","interface"],1],
+["Which type of inheritance is not supported directly in Java?",["Single","Multiple","Multilevel","Hierarchical"],1],
+["What is the purpose of method overloading in Java?",["To create multiple classes","To allow methods with the same name but different parameters","To override parent methods","To create abstract methods"],1],
+["Which class in Java is immutable?",["String","StringBuffer","StringBuilder","StringWriter"],0],
+["Which statement correctly declares a static variable?",["int x;","static int x;","final int x;","private int x;"],1],
+["Which keyword is used to prevent a class from being inherited?",["final","abstract","static","super"],0],
+["If a method is declared final, what does it prevent?",["Overloading","Overriding","Calling the method","Using super"],1],
+["To call a superclass constructor from a subclass, which keyword is used?",["this","super","final","abstract"],1],
+["Which of the following correctly overrides a method in a subclass?",["void display();","@Override void display(){}","static void display(){}","final void display(){}"],1],
+["What is the purpose of JavaDoc comments?",["To document code and generate HTML documentation","To declare variables","To create static members","To define inheritance"],0],
+["Which of the following is a correct declaration of an inner class?",["class Outer { static class Inner {} }","class Outer { class Inner {} }","Both a and b","None"],2],
+["Identify the output of the following code:\nString s = \"Hello\";\ns = s.concat(\" World\");\nSystem.out.println(s);",["Hello","World","Hello World","Compilation error"],2],
+["Consider the following:\nabstract class Shape { abstract void draw(); }\nclass Circle extends Shape { voiddraw()\n{ System.out.println(\"Circle\"); } }\nWhich concept is demonstrated here?",["Dynamic method dispatch","Static method","Method overloading","Static variable"],0],
+["Which of the following shows method overloading?",["void add(int a, int b) and void add(double a, double b)","void add(int a, int b) and int add(int a, int b)","void add(int a) and void add(int a)","final void add(int a) and void add(int a)"],0],
+["Which method demonstrates dynamic method dispatch?",["Parent p = new Child(); p.show();","Child c = new Child(); c.show();","Parent p = new Parent(); p.show();","static void show(){}"],0]]},
+{n:"Unit III",t:"Packages, Interfaces & Exceptions",q:[
+["What is the default access modifier for members in a package?",["public","private","protected","default"],3],
+["Which keyword is used to manually throw an exception in Java?",["throws","throw","try","catch"],1],
+["What is the purpose of the import statement in Java?",["To define a class","To access classes from another package","To create an interface","To handle exceptions"],1],
+["Which of the following is a valid way to import all classes from a package java.util?",["import java.util.*;","import java.util;","include java.util.*;","package java.util.*;"],0],
+["Which of the following is a built-in exception in Java?",["FileNotFoundException","MyException","StudentException","CustomException"],0],
+["If a class implements multiple interfaces, what must it do?",["Implement all abstract methods of all interfaces","Only implement one interface’s methods","Cannot implement more than one interface","Nothing"],0],
+["Which of the following is true about interfaces in Java?",["They can have constructors","They can contain abstract methods only","They cannot be implemented","They are the same as classes"],1],
+["How many catch blocks can follow a single try block in Java?",["One","Two","Multiple","None"],2],
+["Which of the following is the correct syntax for a user-defined exception class?",["class MyException extends Exception { }","class MyException implements Exception { }","class MyException Exception { }","interface MyException extends Exception { }"],0],
+["Which of the following is true about nested try statements?",["Inner try cannot have its own catch blocks","Outer try cannot catch exceptions from inner try","Inner try can have its own catch blocks","Nested try is not allowed"],2],
+["Can you declare multiple packages in a single .java file?",["Yes","No","Only two packages","Only if public"],1],
+["What is the output of the following code?\ntry {\nint x = 5/0;\n} catch(ArithmeticException e) {\nSystem.out.println(\"Error\");\n}",["5","0","Error","Runtime error"],2],
+["What happens if an exception is not caught in Java?",["Program continues normally","Program terminates abnormally","Exception is ignored","Compiler error"],1],
+["Which of the following is the correct way to declare a class in package mypkg and make it accessible outside the package?",["package mypkg; public class MyClass{ }","import mypkg; class MyClass{ }","package mypkg; private class MyClass{ }","class MyClass{ }"],0],
+["Which is the correct syntax to catch multiple exceptions in a single catch block?",["catch(IOException | SQLException e)","catch(IOException&SQLException e)","catch(IOException, SQLException e)","catch(IOException e, SQLException e)"],0]]},
+{n:"Unit IV",t:"Multithreading",q:[
+["Identify the main thread in Java?",["The first thread created by JVM","Any user-created thread","Daemon thread","Child thread"],0],
+["How can you safely increment a shared variable by multiple threads?",["Using synchronized method/block","Using sleep()","Using start()","Using stop()"],0],
+["What is the default priority of a thread?",["1","5","10","0"],1],
+["Which of the following is correct to create a thread by implementing Runnable?",["Thread t = new Thread(new MyRunnable()); t.start();","MyRunnable t = new Thread(); t.run();","Thread t = new MyRunnable(); t.execute();","Runnable t = new Thread(); t.run();"],0],
+["Which interface can be implemented to create a thread in Java?",["Runnable","Threadable","Process","Scheduler"],0],
+["How does a daemon thread differ from a user thread?",["Daemon threads run in background and JVM exits when only daemon threads remain","Daemon threads run first","Daemon threads have highest priority","No difference"],0],
+["Which method allows a thread to temporarily pause and let other threads execute?",["sleep()","wait()","pause()","stop()"],0],
+["If two threads access a shared resource without synchronization, what can happen?",["Data inconsistency (race condition)","Program runs faster","Threads terminate","JVM error"],0],
+["How do you change the priority of a thread?",["setPriority(int)","changePriority(int)","updatePriority(int)","priority(int)"],0],
+["What does synchronization in Java threads ensure?",["Faster execution","Prevents race conditions","Multiple threads are stopped","Reduces memory usage"],1],
+["What is the priority of the thread in the following Java Program?\nClass multithreaded_programing\n{\nPublic static void main(String args[])\n{\nThread t = Thread.currentThread();\nSystem.out.println(t.getPriority());\n}\n}",["4","5","0","1"],1],
+["Which method allows a thread to communicate with another thread?",["notify() / notifyAll()","sleep()","suspend()","stop()"],0],
+["Deadlock is a situation when thread is waiting for other thread to release acquired object.",["True","False"],0],
+["Why should suspend() and stop() methods be avoided in modern Java?",["They can cause deadlocks","They are slow","They reduce priority","They are deprecated"],0],
+["What is true about threading?",["run() method calls start() method and runs the code","run() method creates new thread","run() method can be called directly without start() method being called","start() method creates new thread and calls code written in run() method"],3]]},
+{n:"Unit V",t:"I/O, Generics, Enums & Wrappers",q:[
+["Which class is used to write characters to a file?",["FileWriter","FileReader","Scanner","BufferedReader"],0],
+["Which part of code gets executed whether exception is caught or not?",["finally","try","catch","throw"],0],
+["Which keyword is used to declare an enum in Java?",["enum","class","interface","extends"],0],
+["Which method writes a string to a file using FileWriter?",["write()","read()","println()","append()"],0],
+["Which class is used to read input from the console in Java?",["Scanner","BufferedReader","FileReader","PrintWriter"],0],
+["Which statement about enum is correct?",["Enum defines a fixed set of constants","Enum is same as class","Enum cannot have methods","Enum is primitive"],0],
+["What is the purpose of generics in Java?",["Code reusability and type safety","Faster execution","GUI programming","File I/O"],0],
+["Which of the following correctly creates a generic class object?",["Box<Integer> b = new Box<>();","Box<int> b = new Box<>();","Box b = new Box<Integer>();","Box<int> b = new Box<int>();"],0],
+["Why generics provide type safety in collections.",["Prevents runtime ClassCastException","Increases execution time","Decreases performance","Forces primitive usag"],0],
+["How do you declare a bounded generic type for classes extending Number?",["<T extends Number>","<T super Number>","<T>","<T implements Number>"],0],
+["Which statement demonstrates autoboxing?",["Integer num = 10;","int num = Integer.valueOf(10);","int num = 10;","Integer num = new Integer();"],0],
+["Choose the advantage of using BufferedWriter over FileWriter alone?",["Reduces I/O operations by buffering","Automatically sorts data","Converts primitives","Uses less memory"],0],
+["How do you access enum constant MONDAY from enum Day?",["Day.MONDAY","MONDAY.Day","Day[0]","Day.get(“MONDAY”)"],0],
+["What happens if you assign a primitive value to a wrapper class without autoboxing?",["Compilation error","Works fine","Runtime error","Data loss"],0],
+["What is autoboxing in Java?",["Automatic conversion of a primitive to its wrapper class","Conversion of a wrapper class to primitive","Writing files","Reading input"],0]]},
+{n:"Unit VI",t:"Java in Real-time Applications",q:[
+["Which of the following is a mobile application?",["Spotify","Amazon","NASA","Salesforce"],0],
+["Philips smart home system falls under which application category?",["IoT Applications","Web-based Applications","Business Applications","Mobile Applications"],0],
+["Facebook is an example of which type of application?",["Big Data Technologies","IoT","Business","Education"],0],
+["Alibaba is an example of which type of application?",["Web-based Applications","Mobile Applications","Business Applications","IoT Applications"],0],
+["Identify the IoT application from the following:",["Siemens","Netflix","LinkedIn","Oracle Labs"],0],
+["Evaluate which company primarily uses distributed applications.",["Google Cloud","Khan Academy","Netflix","Uber"],0],
+["Which of the following is an education application?",["Coursera","Spotify","Bosch","IBM"],0],
+["If a company wants to process large-scale social media data, which application type is suitable?",["Big Data Technologies","Scientific Applications","Distributed Applications","Education Applications"],0],
+["Khan Academy is used for learning, so it is classified as:",["Education Applications","Mobile Applications","Big Data Technologies","Distributed Applications"],0],
+["Cisco’s networking services are an example of which application type?",["Distributed Applications","Mobile Applications","Scientific Applications","Business Applications"],0],
+["You are designing a new ride-sharing app. Which application category does it belong to?",["Mobile Applications","Web-based Applications","Business Applications","Scientific Applications"],0],
+["Which company primarily uses distributed applications.",["Google Cloud","Khan Academy","Netflix","Uber"],0],
+["Which application type is most suitable for global online learning platforms?",["Education Applications","Big Data Technologies","Distributed Applications","IoT Applications"],0],
+["Which company develops scientific applications like MATLAB?",["MathWorks","TCS","IBM","Airbnb"],0],
+["Which application type would be ideal for NASA’s simulation software?",["Scientific Applications","Mobile Applications","Business Applications","Web-based Applications"],0]]}
+];
+const $=s=>document.querySelector(s),app=$("#app"),L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const LET="ABCD";let st=null,tm=null,set=L("oop-set",{mode:"practice",timer:0,shuffle:false});
+$("#th").onclick=()=>{const r=document.documentElement,d=getComputedStyle(document.body).backgroundColor!=="rgb(15, 20, 32)";r.dataset.theme=d?"dark":"light";S("oop-theme",r.dataset.theme)};
+{const t=L("oop-theme",null);if(t)document.documentElement.dataset.theme=t}
+const total=U.reduce((a,u)=>a+u.q.length,0),noAns=U.reduce((a,u)=>a+u.q.filter(x=>x[2]<0).length,0);
+function home(){clearInterval(tm);const sc=L("oop-scores",{}),pr=L("oop-prog",null);
+app.innerHTML=`<p class="mu">PERI Institute of Technology · Question Bank 2025-26 · 1-mark questions · ${total} questions</p>
+<div class="warn">ℹ️ The PDF has <b>no answer key</b>. Highlighted correct answers are <b>suggested by Claude</b> (not from the PDF) — verify with your faculty. ${noAns?noAns+" question(s) have no answer.":""}</div>
+<div class="c"><b>Settings</b><div class="r" style="margin-top:8px"><label>Mode <select id="m"><option value="practice">Practice (instant feedback)</option><option value="exam">Exam (feedback at end)</option></select></label>
+<label>Timer (min, 0 = off) <input type="number" id="t" min="0" max="180" style="width:80px;display:inline-block" value="${set.timer}"></label>
+<label><input type="checkbox" id="sh" ${set.shuffle?"checked":""}> Shuffle questions</label></div></div>
+${pr?`<div class="c r"><span>▶ Unfinished quiz: <b>${E(pr.title)}</b> (${pr.i+1}/${pr.ids.length})</span><span><button class="p" id="rs">Resume</button> <button id="ds">Discard</button></span></div>`:""}
+<div class="g">${U.map((u,i)=>`<div class="c"><b>${u.n}</b><div class="mu">${u.t}</div><div>${u.q.length} questions</div><div class="mu">Best: ${sc[i]!=null?sc[i]+"%":"—"}</div><button class="p" data-u="${i}" style="margin-top:8px">Start Quiz</button></div>`).join("")}
+<div class="c"><b>All Units</b><div class="mu">Practice everything</div><div>${total} questions</div><div class="mu">Best: ${sc.all!=null?sc.all+"%":"—"}</div><button class="p" data-u="all" style="margin-top:8px">Practice All Units</button></div></div>`;
+$("#m").value=set.mode;
+const sv=()=>{set={mode:$("#m").value,timer:Math.max(0,+$("#t").value||0),shuffle:$("#sh").checked};S("oop-set",set)};
+["m","t","sh"].forEach(i=>$("#"+i).onchange=sv);
+app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{sv();start(b.dataset.u)});
+if(pr){$("#rs").onclick=()=>{st=pr;st.left=st.left;run()};$("#ds").onclick=()=>{S("oop-prog",null);home()}}}
+function start(u){let ids=[];(u==="all"?U.map((_,i)=>i):[+u]).forEach(i=>U[i].q.forEach((_,j)=>ids.push([i,j])));
+if(set.shuffle)for(let i=ids.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]]}
+st={u,title:u==="all"?"All Units":U[u].n,ids,i:0,a:{},mode:set.mode,left:set.timer*60,tot:set.timer*60};run()}
+function run(){clearInterval(tm);if(st.tot){tm=setInterval(()=>{st.left--;const e=$("#tl");if(e)e.textContent=fmt(st.left);if(st.left<=0)finish()},1000)}draw()}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function draw(){const[ui,qi]=st.ids[st.i],q=U[ui].q[qi],n=st.ids.length,a=st.a[st.i],prac=st.mode==="practice"&&a!==undefined,ans=q[2];
+const qt=q[0].split("\n"),head=qt[0],code=qt.slice(1).join("\n");
+let body;
+if(q[1].length){body=q[1].map((o,k)=>{let c="o";if(prac&&ans>=0){if(k===ans)c+=" ok";else if(k===a)c+=" no"}else if(a===k)c+=" s";return`<button class="${c}" data-k="${k}">${LET[k]}. ${E(o)}</button>`}).join("")}
+else body=`<input type="text" id="ti" placeholder="Type your answer" value="${a?E(a):""}">`;
+const fb=prac?(ans<0?`<div class="warn">Answer unavailable for this question.</div>`:`<div class="mu">${a===ans?"✅ Correct":"❌ Incorrect — answer: "+LET[ans]+". "+E(q[1][ans])}</div>`):"";
+app.innerHTML=`<div class="c"><div class="r"><b>${st.title} · ${st.mode==="exam"?"Exam":"Practice"}</b>${st.tot?`<b>⏱ <span id="tl">${fmt(st.left)}</span></b>`:""}<button id="hm">✕ Exit</button></div>
+<div class="bar" style="margin:10px 0"><i style="width:${Object.keys(st.a).length/n*100}%"></i></div><div class="mu">Question ${st.i+1} of ${n} · ${Object.keys(st.a).length} answered · ${U[ui].n}</div></div>
+<div class="c"><p style="font-weight:600;white-space:pre-wrap">${st.i+1}. ${E(head)}</p>${code?`<pre>${E(code)}</pre>`:""}${body}${fb}</div>
+<div class="r"><button id="pv" ${st.i?"":"disabled"}>← Previous</button>${st.i<n-1?`<button class="p" id="nx">Next →</button>`:`<button class="p" id="sb">Submit ✔</button>`}</div>
+<div class="nav">${st.ids.map((_,k)=>`<b class="${st.a[k]!==undefined?"a":""} ${k===st.i?"u":""}" data-j="${k}">${k+1}</b>`).join("")}</div>
+${st.i<n-1?`<div style="text-align:right"><button id="sb2">Submit now</button></div>`:""}`;
+app.querySelectorAll(".o").forEach(b=>b.onclick=()=>{st.a[st.i]=+b.dataset.k;save();draw()});
+const ti=$("#ti");if(ti)ti.oninput=()=>{st.a[st.i]=ti.value;save()};
+$("#pv").onclick=()=>{st.i--;save();draw()};const nx=$("#nx");if(nx)nx.onclick=()=>{st.i++;save();draw()};
+app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{st.i=+b.dataset.j;save();draw()});
+const go=()=>{const un=n-Object.keys(st.a).length;if(!un||confirm(un+" question(s) unanswered. Submit anyway?"))finish()};
+$("#sb")&&($("#sb").onclick=go);$("#sb2")&&($("#sb2").onclick=go);$("#hm").onclick=()=>{if(confirm("Exit? Progress is saved so you can resume.")){save();home()}}}
+function save(){S("oop-prog",st)}
+function ok(i){const[ui,qi]=st.ids[i],q=U[ui].q[qi],a=st.a[i];if(a===undefined||a==="")return"u";if(q[2]<0)return"n";return(q[1].length?a===q[2]:String(a).trim().toLowerCase()===String(q[1][q[2]]||"").toLowerCase())?"c":"w"}
+function finish(){clearInterval(tm);const r=st.ids.map((_,i)=>ok(i)),c=r.filter(x=>x==="c").length,w=r.filter(x=>x==="w").length,un=r.filter(x=>x==="u").length,na=r.filter(x=>x==="n").length,gr=c+w,pc=gr?Math.round(c/gr*100):0;
+const sc=L("oop-scores",{}),k=st.u;if(sc[k]==null||pc>sc[k])sc[k]=pc;S("oop-scores",sc);S("oop-prog",null);
+const h=L("oop-hist",[]);h.unshift({t:st.title,pc,c,g:gr,d:new Date().toLocaleString()});S("oop-hist",h.slice(0,10));
+res(r,{c,w,un,na,gr,pc})}
+function res(r,x,only){app.innerHTML=`<div class="c" style="text-align:center"><div class="mu">${st.title} · results</div><div class="big">${x.c} / ${x.gr}</div><div style="font-size:1.3rem">${x.pc}%</div></div>
+<div class="c st"><div>Total<br><b>${st.ids.length}</b></div><div style="color:var(--ok)">Correct<br><b>${x.c}</b></div><div style="color:var(--no)">Incorrect<br><b>${x.w}</b></div><div>Unanswered<br><b>${x.un}</b></div>${x.na?`<div>No key<br><b>${x.na}</b></div>`:""}</div>
+<div class="mu">Score is out of questions with an available answer. Answers are Claude-suggested (not in PDF).</div>
+<div class="r" style="margin:10px 0"><button class="p" id="rt">🔁 Retake</button><button id="rm">${only?"Show all answers":"Review mistakes only"}</button><button id="hm">🏠 Home</button></div>
+${st.ids.map((_,i)=>{const s=r[i];if(only&&(s==="c"||s==="n"))return"";const[ui,qi]=st.ids[i],q=U[ui].q[qi],a=st.a[i],t=q[0].split("\n");
+return`<div class="c"><div class="mu">${U[ui].n} · ${{c:"✅ Correct",w:"❌ Incorrect",u:"⚪ Unanswered",n:"No answer key"}[s]}</div><p style="font-weight:600;white-space:pre-wrap">${i+1}. ${E(t[0])}</p>${t.length>1?`<pre>${E(t.slice(1).join("\n"))}</pre>`:""}
+${q[1].map((o,k)=>`<div class="o ${k===q[2]?"ok":k===a?"no":""}" style="cursor:default">${LET[k]}. ${E(o)}${k===a?" ← your answer":""}${k===q[2]?" ✓":""}</div>`).join("")}</div>`}).join("")}`;
+$("#rt").onclick=()=>start(st.u);$("#hm").onclick=home;$("#rm").onclick=()=>res(r,x,!only)}
+home();
+</script></body></html>
